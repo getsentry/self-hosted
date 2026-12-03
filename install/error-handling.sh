@@ -9,8 +9,16 @@ sentry_cli="$CONTAINER_ENGINE run --rm -v /tmp:/work -e SENTRY_DSN=$SENTRY_DSN g
 DEFAULT_BREADCRUMB_LINE_LIMIT=200
 
 send_envelope() {
-  # Send envelope
-  $sentry_cli send-envelope "$envelope_file"
+  # getsentry/sentry-cli:latest is Sentry CLI v4 from 4.0.0 on. v4 replaced
+  # send-envelope with `event send --raw`, and reads a bare file name as a
+  # project slug, so the path starts with ./ there.
+  local version
+  version=$($sentry_cli --version)
+  if [[ "$version" == "sentry-cli "* ]]; then
+    $sentry_cli send-envelope "$envelope_file"
+  else
+    $sentry_cli event send --raw "./$envelope_file"
+  fi
 }
 
 generate_breadcrumb_json() {
