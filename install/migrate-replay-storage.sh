@@ -70,42 +70,8 @@ if grep -Eq "^[[:space:]]+location:[[:space:]]*['\"]?/data/replays['\"]?[[:space
   move_replay_recordings=1
 fi
 
-# Recordings in `/data/files` are stored as <retention_days>/<project_id>/<replay_id>/<segment_id>.
-# Regular file blobs are stored as <2 hex>/<4 hex>/<26 hex> files, so they never match a
-# <replay_id> directory at the third level and are left alone.
-$dcr --no-deps -e MOVE_REPLAY_RECORDINGS=$move_replay_recordings --entrypoint python3 web -c '
-import os
-import re
-import shutil
-
-SOURCE = "/data/files"
-TARGET = "/data/replays"
-NUMBER = re.compile(r"[0-9]+")
-REPLAY_ID = re.compile(r"[0-9a-f]{32}")
-
-
-def subdirs(path, pattern):
-    return [e for e in os.scandir(path) if e.is_dir() and pattern.fullmatch(e.name)]
-
-
-os.makedirs(TARGET, exist_ok=True)
-
-if os.environ["MOVE_REPLAY_RECORDINGS"] == "1" and os.path.isdir(SOURCE):
-    moved = 0
-    for retention in subdirs(SOURCE, NUMBER):
-        for project in subdirs(retention.path, NUMBER):
-            for replay in subdirs(project.path, REPLAY_ID):
-                destination = os.path.join(TARGET, retention.name, project.name, replay.name)
-                if os.path.exists(destination):
-                    continue
-                os.makedirs(os.path.dirname(destination), exist_ok=True)
-                shutil.move(replay.path, destination)
-                moved += 1
-            try:
-                os.rmdir(project.path)
-            except OSError:
-                pass
-    print(f"Moved {moved} replay recordings from {SOURCE} to {TARGET}.")
-'
+$dcr --no-deps -e MOVE_REPLAY_RECORDINGS=$move_replay_recordings \
+  -v "$PWD/install/migrate-replay-storage.py:/migrate-replay-storage.py:ro" \
+  --entrypoint python3 web /migrate-replay-storage.py /data/files /data/replays
 
 echo "${_endgroup}"
