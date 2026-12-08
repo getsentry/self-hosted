@@ -124,7 +124,7 @@ x-snuba-defaults: &snuba_defaults
 services:
   smtp:
     <<: *restart_policy
-    image: registry.gitlab.com/egos-tech/smtp
+    image: registry.gitlab.com/egos-tech/smtp:2.0.16@sha256:a539d83db2ab1a7f694e6e94482a42c3e0140674849c13c1dc76118d1e2410c0
     volumes:
       - "sentry-smtp:/var/spool/exim4"
       - "sentry-smtp-log:/var/log/exim4"
