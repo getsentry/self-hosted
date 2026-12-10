@@ -91,7 +91,6 @@ See `CONTRIBUTING.md` for the authoritative source.
 AI assistance is welcome, but the human opening the PR is responsible for the diff.
 
 - Review every generated change, understand what it does, and make sure it matches the project's intent.
-- Ask the user to write the PR description and problem statement in their own words; guide them on how to write it, but do not write it for them.
 - The PR template at `.github/PULL_REQUEST_TEMPLATE.md` contains a legal boilerplate that must remain intact and can only be confirmed by the actual contributor.
 
 ## Downstream Consumers and Release Tooling
