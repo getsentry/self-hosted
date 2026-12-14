@@ -649,6 +649,9 @@ services:
   launchpad-taskworker:
     <<: [*restart_policy, *pull_policy]
     image: "$LAUNCHPAD_IMAGE"
+    # Published for linux/amd64 only, so this is pinned rather than following
+    # DOCKER_PLATFORM. On an arm64 host it runs under emulation.
+    platform: linux/amd64
     command: "worker --verbose"
     environment:
       LAUNCHPAD_WORKER_RPC_HOST: "taskbroker:50051"

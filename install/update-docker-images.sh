@@ -22,6 +22,7 @@ $CONTAINER_ENGINE pull ${RELAY_IMAGE} || true
 $CONTAINER_ENGINE pull ${TASKBROKER_IMAGE} || true
 $CONTAINER_ENGINE pull ${VROOM_IMAGE} || true
 $CONTAINER_ENGINE pull ${UPTIME_CHECKER_IMAGE} || true
-$CONTAINER_ENGINE pull ${LAUNCHPAD_IMAGE} || true
+# amd64 only, so an arm64 host has to ask for it explicitly.
+$CONTAINER_ENGINE pull --platform linux/amd64 ${LAUNCHPAD_IMAGE} || true
 
 echo "${_endgroup}"
