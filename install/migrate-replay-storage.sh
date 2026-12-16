@@ -2,9 +2,9 @@ echo "${_group}Migrating Session Replay recordings storage ..."
 
 # Session Replay recordings used to go to the default filestore (`/data/files`) because
 # `replay.storage.backend` was not set. Sentry writes them straight to storage, without
-# `File` rows, so `sentry cleanup` never deletes them and they piled up forever.
+# `File` rows, so nothing ever deleted them there and they piled up forever.
 #
-# They now live in `/data/replays`, which the `sentry-cleanup` container prunes after
+# They now live in `/data/replays`, where `sentry cleanup` deletes them after
 # `SENTRY_EVENT_RETENTION_DAYS`. On upgrade, this points `replay.storage.*` there and moves
 # existing recordings over so they keep playing back and expire like new ones.
 #
