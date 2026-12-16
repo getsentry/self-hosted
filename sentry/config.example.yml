@@ -113,6 +113,12 @@ filestore.profiles-options:
   addressing_style: "path"
   signature_version: "s3v4"
 
+# Session Replay recordings are kept in their own directory, where
+# `sentry cleanup` deletes them after the retention period.
+replay.storage.backend: 'filesystem'
+replay.storage.options:
+  location: '/data/replays'
+
 symbolicator.enabled: true
 symbolicator.options:
   url: "http://symbolicator:3021"
