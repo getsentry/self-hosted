@@ -23,7 +23,7 @@ body:
     id: docker_version
     attributes:
       label: Docker Version
-      placeholder: 20.10.16 ← should look like this (docker --version)
+      placeholder: 29.1.3 ← should look like this (docker --version)
       description: |
         What version of docker are you using to run self-hosted?
         e.g: (docker --version)
