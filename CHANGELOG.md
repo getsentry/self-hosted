@@ -1,5 +1,46 @@
 # Changelog
 
+## 26.12.0
+
+### Bug Fixes 🐛
+
+#### Install
+
+- Send error envelopes with Sentry CLI v4 by @BYK with @sentry-junior in [#4643](https://github.com/getsentry/self-hosted/pull/4643)
+- Run the ClickHouse 26.8 upgrade step from 25.8.28 by @dbackeus with @claude in [#4636](https://github.com/getsentry/self-hosted/pull/4636)
+- Don't skip clickhouse steps when compose ps output is large by @pcbeingused33 in [#4624](https://github.com/getsentry/self-hosted/pull/4624)
+
+#### Other
+
+- (nginx) Bump nginx to 1.31.9-alpine by @oioki in [#4622](https://github.com/getsentry/self-hosted/pull/4622)
+- (seaweedfs) Enable lifecycle TTL fast path on nodestore and profiles buckets by @devops-audeo with @claude in [#4635](https://github.com/getsentry/self-hosted/pull/4635)
+- Pin smtp image to 2.0.16 by @aminvakil and @amirparsadd in [#4651](https://github.com/getsentry/self-hosted/pull/4651)
+
+### Documentation 📚
+
+- Let agents generate PR descriptions by @aminvakil in [#4655](https://github.com/getsentry/self-hosted/pull/4655)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump memcached from 1.6.45-alpine to 1.6.46-alpine by @dependabot in [#4652](https://github.com/getsentry/self-hosted/pull/4652)
+- Bump nginx from 1.31.9-alpine to 1.31.10-alpine by @dependabot in [#4640](https://github.com/getsentry/self-hosted/pull/4640)
+- Bump valkey/valkey from 8.1.11-alpine to 8.1.12-alpine by @dependabot in [#4633](https://github.com/getsentry/self-hosted/pull/4633)
+- Bump astral-sh/setup-uv from 10.3.2 to 10.4.0 by @dependabot in [#4631](https://github.com/getsentry/self-hosted/pull/4631)
+- Bump j178/prek-action from 3.1.0 to 3.1.1 by @dependabot in [#4632](https://github.com/getsentry/self-hosted/pull/4632)
+- Bump actions/create-github-app-token from 3.3.0 to 3.4.0 by @dependabot in [#4630](https://github.com/getsentry/self-hosted/pull/4630)
+- Bump confluentinc/cp-kafka from 7.6.14 to 7.6.15 by @dependabot in [#4617](https://github.com/getsentry/self-hosted/pull/4617)
+
+#### Other
+
+- (config) Point to the default SENTRY_DISALLOWED_IPS by @oioki with @claude in [#4638](https://github.com/getsentry/self-hosted/pull/4638)
+- Cleanup unused feature flags by @aldy505 in [#4639](https://github.com/getsentry/self-hosted/pull/4639)
+
+### Other
+
+- Update PostgreSQL image version to 18.7-trixie by @mathieu-gilloots in [#4626](https://github.com/getsentry/self-hosted/pull/4626)
+
 ## 26.11.0
 
 ### Bug Fixes 🐛
