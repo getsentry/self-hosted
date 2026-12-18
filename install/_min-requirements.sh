@@ -1,6 +1,5 @@
 # Don't forget to update the README and other docs when you change these!
-# 23.0 is the first Docker Engine release that pulls zstd-compressed layers.
-MIN_DOCKER_VERSION='23.0.0'
+MIN_DOCKER_VERSION='19.03.6'
 MIN_COMPOSE_VERSION='2.32.2'
 
 MIN_PODMAN_VERSION='4.9.3'
