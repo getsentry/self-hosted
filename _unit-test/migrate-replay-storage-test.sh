@@ -86,7 +86,19 @@ source install/migrate-replay-storage.sh
 test "$(replay_config_count)" == 0 || fail "replay storage config was added"
 test -f "$FILES_DIR/$RECORDING/0" || fail "recording was moved"
 
-echo "Test 5 (fresh install)"
+echo "Test 5 (upgrade with prompt input unavailable)"
+reset_state filesystem
+if output=$(
+  APPLY_AUTOMATIC_CONFIG_UPDATES=""
+  source install/migrate-replay-storage.sh </dev/null
+); then
+  fail "migrate-replay-storage.sh did not fail when prompt input is unavailable"
+fi
+grep -q "Unable to read a response" <<<"$output" || fail "missing prompt input was not explained"
+test "$(replay_config_count)" == 0 || fail "replay storage config was added"
+test -f "$FILES_DIR/$RECORDING/0" || fail "recording was moved"
+
+echo "Test 6 (fresh install)"
 rm -rf "$_SANDBOX/data" "$SENTRY_CONFIG_YML"
 source install/ensure-files-from-examples.sh
 source install/migrate-replay-storage.sh

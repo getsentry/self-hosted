@@ -26,7 +26,12 @@ if ! grep -q "replay.storage.backend" $SENTRY_CONFIG_YML &&
 
     yn=""
     until [ ! -z "$yn" ]; do
-      read -p "y or n? " yn
+      if ! read -p "y or n? " yn; then
+        echo
+        echo "Unable to read a response, so install cannot continue safely."
+        echo "Rerun with --apply-automatic-config-updates or --no-apply-automatic-config-updates."
+        exit 1
+      fi
       case $yn in
       y | yes | 1)
         export apply_config_changes_replays=1
