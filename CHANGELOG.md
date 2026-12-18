@@ -1,5 +1,22 @@
 # Changelog
 
+## 26.12.1
+
+### Bug Fixes 🐛
+
+#### Replays
+
+- Explain missing prompt input in replay storage migration by @oioki with @sentry-junior in [#4665](https://github.com/getsentry/self-hosted/pull/4665)
+- Keep replay recordings in /data/replays and prune them by @DominikB2014 with @sentry-junior in [#4607](https://github.com/getsentry/self-hosted/pull/4607)
+
+#### Other
+
+- (nginx) Bump nginx to 1.31.11-alpine by @arsalanyavari in [#4662](https://github.com/getsentry/self-hosted/pull/4662)
+
+### Internal Changes 🔧
+
+- (install) Require Docker 23.0 or later by @joshuarli with @sentry-junior in [#4664](https://github.com/getsentry/self-hosted/pull/4664)
+
 ## 26.12.0
 
 ### Bug Fixes 🐛
