@@ -253,7 +253,7 @@ runs:
 
     - name: Upload coverage to Codecov
       continue-on-error: true
-      uses: getsentry/coverage-action@b3db4e382bd9859c913a96093a3d369b67f59177 # v0.4.4
+      uses: getsentry/coverage-action@d46dec1f0e6900bbcfac9eef730a6e4dd8f48013 # v0.6.0
       with:
         token: ${{ github.token }}
         post-pr-comment: ${{ github.repository == 'getsentry/self-hosted' }}
