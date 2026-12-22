@@ -309,9 +309,6 @@ services:
     <<: *snuba_defaults
     environment:
       <<: *snuba_environment
-      # snuba-api runs on Granian, which never recycles its workers unless these are set
-      # (read by Snuba's self_hosted settings). Respawn a worker above this RSS in MiB,
-      # and after this many seconds. Set either to an empty value to turn it off.
       SNUBA_API_WORKERS_MAX_RSS: "${SNUBA_API_WORKERS_MAX_RSS-1024}"
       SNUBA_API_WORKERS_LIFETIME: "${SNUBA_API_WORKERS_LIFETIME-86400}"
     volumes:
