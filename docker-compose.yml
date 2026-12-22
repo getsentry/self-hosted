@@ -433,8 +433,6 @@ services:
   symbolicator:
     <<: [*restart_policy, *pull_policy]
     image: "$SYMBOLICATOR_IMAGE"
-    # Runs as PID 1 and ignores SIGTERM, so `docker compose stop` waits out the timeout
-    # and kills it. An init process passes the signal on (#4660).
     init: true
     environment:
       SYMBOLICATOR_STATSD_ADDR: ${STATSD_ADDR:-127.0.0.1:8125}
@@ -451,8 +449,6 @@ services:
   symbolicator-cleanup:
     <<: *restart_policy
     image: "$SYMBOLICATOR_IMAGE"
-    # Runs as PID 1 and ignores SIGTERM, so `docker compose stop` waits out the timeout
-    # and kills it. An init process passes the signal on (#4660).
     init: true
     environment:
       SYMBOLICATOR_STATSD_ADDR: ${STATSD_ADDR:-127.0.0.1:8125}
@@ -571,8 +567,6 @@ services:
   sentry-cleanup:
     <<: *sentry_defaults
     image: sentry-cleanup-self-hosted-local
-    # Runs as PID 1 and ignores SIGTERM, so `docker compose stop` waits out the timeout
-    # and kills it. An init process passes the signal on (#4660).
     init: true
     build:
       context: ./cron
