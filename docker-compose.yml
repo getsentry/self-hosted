@@ -109,7 +109,7 @@ x-snuba-defaults: &snuba_defaults
     redis:
       <<: *depends_on-healthy
   image: "$SNUBA_IMAGE"
-  environment:
+  environment: &snuba_environment
     SNUBA_SETTINGS: self_hosted
     CLICKHOUSE_HOST: clickhouse
     DEFAULT_BROKERS: "kafka:9092"
@@ -307,6 +307,10 @@ services:
       start_period: 60s
   snuba-api:
     <<: *snuba_defaults
+    environment:
+      <<: *snuba_environment
+      SNUBA_API_WORKERS_MAX_RSS: "${SNUBA_API_WORKERS_MAX_RSS-1024}"
+      SNUBA_API_WORKERS_LIFETIME: "${SNUBA_API_WORKERS_LIFETIME-86400}"
     volumes:
       - "./healthcheck:/healthcheck:ro"
     healthcheck:

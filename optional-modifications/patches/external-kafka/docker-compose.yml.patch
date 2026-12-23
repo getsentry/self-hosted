@@ -33,7 +33,7 @@
      redis:
        <<: *depends_on-healthy
    image: "$SNUBA_IMAGE"
-   environment:
+   environment: &snuba_environment
      SNUBA_SETTINGS: self_hosted
      CLICKHOUSE_HOST: clickhouse
 -    DEFAULT_BROKERS: "kafka:9092"
