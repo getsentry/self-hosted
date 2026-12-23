@@ -437,6 +437,7 @@ services:
   symbolicator:
     <<: [*restart_policy, *pull_policy]
     image: "$SYMBOLICATOR_IMAGE"
+    init: true
     environment:
       SYMBOLICATOR_STATSD_ADDR: ${STATSD_ADDR:-127.0.0.1:8125}
     command: run -c /etc/symbolicator/config.yml
@@ -452,6 +453,7 @@ services:
   symbolicator-cleanup:
     <<: *restart_policy
     image: "$SYMBOLICATOR_IMAGE"
+    init: true
     environment:
       SYMBOLICATOR_STATSD_ADDR: ${STATSD_ADDR:-127.0.0.1:8125}
     command: "cleanup -c /etc/symbolicator/config.yml --repeat 1h"
@@ -569,6 +571,7 @@ services:
   sentry-cleanup:
     <<: *sentry_defaults
     image: sentry-cleanup-self-hosted-local
+    init: true
     build:
       context: ./cron
       args:
