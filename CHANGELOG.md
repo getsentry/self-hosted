@@ -1,5 +1,26 @@
 # Changelog
 
+## 26.12.2
+
+### Bug Fixes 🐛
+
+- (snuba) Recycle snuba-api Granian workers by memory and lifetime by @murtazayusuf in [#4672](https://github.com/getsentry/self-hosted/pull/4672)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 by @dependabot in [#4650](https://github.com/getsentry/self-hosted/pull/4650)
+- Bump edoburu/pgbouncer from v1.26.1-p0 to v1.26.2-p0 by @dependabot in [#4670](https://github.com/getsentry/self-hosted/pull/4670)
+- Bump memcached from 1.6.46-alpine to 1.6.47-alpine by @dependabot in [#4671](https://github.com/getsentry/self-hosted/pull/4671)
+- Bump getsentry/coverage-action from 0.4.4 to 0.6.0 by @dependabot in [#4669](https://github.com/getsentry/self-hosted/pull/4669)
+- Bump actions/setup-node from 7.1.0 to 7.2.0 by @dependabot in [#4649](https://github.com/getsentry/self-hosted/pull/4649)
+- Bump valkey/valkey from 8.1.12-alpine to 8.1.13-alpine by @dependabot in [#4658](https://github.com/getsentry/self-hosted/pull/4658)
+
+### Other
+
+- revert(install): Go back to requiring Docker 19.03.6 by @joshuarli with @sentry-junior in [#4666](https://github.com/getsentry/self-hosted/pull/4666)
+
 ## 26.12.1
 
 ### Bug Fixes 🐛
