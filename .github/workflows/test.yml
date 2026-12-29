@@ -43,6 +43,9 @@ jobs:
       - name: Unit Tests
         run: ./unit-test.sh
 
+      - name: Test workflow scripts
+        run: node --test .github/workflows/scripts/*.test.ts
+
   integration-test:
     if: github.repository_owner == 'getsentry'
     runs-on: ${{ matrix.os }}
