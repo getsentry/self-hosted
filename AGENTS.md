@@ -28,7 +28,7 @@ The tools below are needed to run installs and tests, but are not hard requireme
 Install test dependencies with:
 
 ```sh
-uv sync --frozen
+uv sync --locked
 ```
 
 > **WARNING: Do NOT run `./install.sh`, `./unit-test.sh`, or the integration tests on your laptop or personal workstation.** They require Docker plus a dedicated Linux VM with substantial resources, and they are destructive: `./unit-test.sh` calls `./scripts/reset.sh`, which runs `docker compose down --volumes --remove-orphans --rmi local` and deletes every `sentry-*` Docker volume. Only run them on a dedicated VM (cloud provider or controlled virtual environment like VirtualBox/Proxmox) or in CI.

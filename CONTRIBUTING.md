@@ -60,7 +60,7 @@ There are two kinds of tests:
 Specifically for integration tests, dependencies are managed through `uv`. To set up the environment and install testing dependencies, run:
 
 ```sh
-uv sync --frozen
+uv sync --locked
 ```
 
 Then, to run the integration tests, run:
