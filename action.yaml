@@ -86,7 +86,7 @@ runs:
     - name: Install Python dependencies
       shell: bash
       working-directory: ${{ github.action_path }}
-      run: uv sync --frozen --active
+      run: uv sync --locked --active
 
     - name: Setup dev environment
       shell: bash
