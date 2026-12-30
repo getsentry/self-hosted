@@ -7,11 +7,25 @@ jobs:
   lock:
     if: github.repository_owner == 'getsentry'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      issues: write
+      pull-requests: write
     steps:
-      - uses: getsentry/forked-action-lock-threads@master
-        with:
-          github-token: ${{ github.token }}
-          issue-lock-inactive-days: 15
-          issue-lock-reason: ''
-          pr-lock-inactive-days: 15
-          pr-lock-reason: ''
+      - name: Lock closed threads without recent activity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '15 days ago' +%FT%TZ)
+          for kind in issues prs; do
+            gh search "$kind" -R "$GITHUB_REPOSITORY" \
+              is:closed is:unlocked "updated:<$cutoff" \
+              --sort updated --limit 100 --json number,isLocked \
+              --jq '.[] | select(.isLocked == false) | .number' |
+            while read -r number; do
+              gh api -X PUT "repos/$GITHUB_REPOSITORY/issues/$number/lock"
+              echo "Locked #$number"
+              sleep 1  # Avoid GitHub's secondary rate limit.
+            done
+          done
