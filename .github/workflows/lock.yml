@@ -7,21 +7,11 @@ jobs:
   lock:
     if: github.repository_owner == 'getsentry'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      issues: write
-      pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: getsentry/forked-action-lock-threads@master
         with:
-          persist-credentials: false
-
-      - name: Lock closed threads without recent activity
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          script: |
-            const {lockThreads} = await import(
-              `${process.env.GITHUB_WORKSPACE}/.github/workflows/scripts/lock-threads.ts`
-            );
-            await lockThreads({github, context, core});
+          github-token: ${{ github.token }}
+          issue-lock-inactive-days: 15
+          issue-lock-reason: ''
+          pr-lock-inactive-days: 15
+          pr-lock-reason: ''
